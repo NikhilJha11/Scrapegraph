@@ -58,6 +58,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=AUDIO_DIR), name="media")
 app.include_router(config_router)
 app.include_router(scrape_router)
