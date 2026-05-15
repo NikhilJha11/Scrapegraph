@@ -218,3 +218,5 @@ ScrapeGraphAI is licensed under the MIT License. See the [LICENSE](https://githu
 Made with ❤️ by [ScrapeGraph AI](https://scrapegraphai.com)
 
 [Scarf tracking](https://static.scarf.sh/a.png?x-pxid=102d4b8c-cd6a-4b9e-9a16-d6d141b9212d)
+
+# ScraOpes_Zud
