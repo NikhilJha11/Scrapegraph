@@ -9,7 +9,6 @@ from utils.schema_factory import create_dynamic_schema
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-AUDIO_DIR = BACKEND_DIR / "generated_audio"
 
 
 def build_schema(schema_json: str | None, name: str):
@@ -34,4 +33,3 @@ def graph_batchsize(batchsize: int | None):
         yield
     finally:
         graph_iterator_node.DEFAULT_BATCHSIZE = original
-

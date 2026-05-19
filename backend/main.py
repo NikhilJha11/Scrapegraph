@@ -7,11 +7,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
 from routers.config import router as config_router
+from routers.event_intelligence import router as event_intelligence_router
 from routers.scrape import router as scrape_router
-from services.common import AUDIO_DIR
 from utils.config_builder import apply_telemetry_preference
 
 BACKEND_DIR = Path(__file__).resolve().parent
@@ -40,7 +39,6 @@ def ensure_playwright_installed() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     load_dotenv(ENV_PATH)
-    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     apply_telemetry_preference(
         os.getenv("SCRAPEGRAPHAI_TELEMETRY_ENABLED", "false").lower() == "true"
     )
@@ -58,10 +56,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/media", StaticFiles(directory=AUDIO_DIR), name="media")
 app.include_router(config_router)
 app.include_router(scrape_router)
+app.include_router(event_intelligence_router)
 
 
 @app.get("/")

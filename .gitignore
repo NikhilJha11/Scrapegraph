@@ -17,9 +17,6 @@ env/
 backend/.env
 .env
 
-# ── Generated runtime files ────────────────────────────────
-backend/generated_audio/
-
 # ── Node / frontend build ──────────────────────────────────
 node_modules/
 frontend/dist/
@@ -48,3 +45,6 @@ htmlcov/
 
 # ── Playwright ─────────────────────────────────────────────
 backend/.playwright/
+
+# ── Claude Code (worktrees, settings) ──────────────────────
+.claude/

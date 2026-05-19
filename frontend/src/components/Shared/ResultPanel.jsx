@@ -7,7 +7,6 @@ export function ResultPanel({
   inputSummary,
   result,
   kind = "json",
-  audioUrl,
   title = "Result",
 }) {
   if (result == null) {
@@ -38,12 +37,6 @@ export function ResultPanel({
             </div>
           ))}
         </div>
-
-        {audioUrl ? (
-          <audio controls className="w-full">
-            <source src={`http://localhost:8000${audioUrl}`} type="audio/mpeg" />
-          </audio>
-        ) : null}
 
         {imageUrls.length ? (
           <div className="grid grid-cols-2 gap-3">

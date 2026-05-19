@@ -11,7 +11,6 @@ from models.schemas import (
     ScriptCreatorRequest,
     SearchGraphRequest,
     SmartScraperRequest,
-    SpeechGraphRequest,
 )
 from services.lite_scraper import run_lite_scraper
 from services.multi_scraper import run_multi_scraper
@@ -20,7 +19,6 @@ from services.omni_search import run_omni_search
 from services.script_creator import run_script_creator
 from services.search_graph import run_search_graph
 from services.smart_scraper import run_smart_scraper
-from services.speech_graph import run_speech_graph
 from utils.config_builder import apply_telemetry_preference
 
 router = APIRouter(prefix="/api/scrape", tags=["scrape"])
@@ -93,14 +91,6 @@ async def omni_search(
     x_scrapegraphai_telemetry: str | None = Header(default="false"),
 ):
     return await _run_with_envelope(run_omni_search, payload, x_scrapegraphai_telemetry)
-
-
-@router.post("/speech")
-async def speech_graph(
-    payload: SpeechGraphRequest,
-    x_scrapegraphai_telemetry: str | None = Header(default="false"),
-):
-    return await _run_with_envelope(run_speech_graph, payload, x_scrapegraphai_telemetry)
 
 
 @router.post("/lite")

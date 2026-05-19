@@ -53,7 +53,7 @@ export default function App() {
           <Route path="/script" element={<ScraperPage type="script" />} />
           <Route path="/omni" element={<ScraperPage type="omni" />} />
           <Route path="/omni-search" element={<ScraperPage type="omni-search" />} />
-          <Route path="/speech" element={<ScraperPage type="speech" />} />
+          <Route path="/event-intel" element={<ScraperPage type="event-intel" />} />
           <Route path="/lite" element={<ScraperPage type="lite" />} />
           <Route path="/settings" element={<ScraperPage type="settings" />} />
         </Routes>

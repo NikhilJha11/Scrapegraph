@@ -63,16 +63,34 @@ class OmniSearchRequest(SchemaRequestBase):
     max_results: int = Field(default=3, ge=1, le=5)
 
 
-class SpeechGraphRequest(BaseModel):
-    url: HttpUrl
-    prompt: str = Field(..., min_length=1)
-    api_key: str = ""
-    model: str = "openai/gpt-4o"
-    voice: Literal["alloy", "echo", "fable", "onyx", "nova", "shimmer"] = "alloy"
-
-
 class LiteScraperRequest(BaseModel):
     url: HttpUrl
     prompt: str = Field(..., min_length=1)
     api_key: str = ""
     model: str = "openai/gpt-4o-mini"
+
+
+class EventIntelProcessRequest(BaseModel):
+    records: list[dict] = Field(default_factory=list)
+    api_key: str = ""
+    model: str = "openai/gpt-4o-mini"
+    enrich_domains: bool = True
+
+
+class EventIntelCsvRequest(BaseModel):
+    csv_text: str = Field(..., min_length=1)
+    api_key: str = ""
+    model: str = "openai/gpt-4o-mini"
+    enrich_domains: bool = True
+
+
+class EventIntelScrapeRequest(BaseModel):
+    url: HttpUrl
+    api_key: str = ""
+    model: str = "openai/gpt-4o-mini"
+    enrich_domains: bool = True
+
+
+class EventIntelWebhookRequest(BaseModel):
+    payload: list[dict] = Field(default_factory=list)
+    webhook_url: Optional[str] = None

@@ -163,12 +163,3 @@ def build_config(api_key: str, model: str, extra: dict | None = None) -> dict:
     return config
 
 
-def build_tts_config(api_key: str, voice: str) -> dict:
-    resolved_api_key = (
-        os.getenv("DEFAULT_LLM_API_KEY", "")
-        if api_key == SERVER_DEFAULT_API_KEY_SENTINEL or not api_key
-        else api_key
-    )
-    if not resolved_api_key:
-        raise ValueError("An OpenAI API key is required for speech synthesis.")
-    return {"api_key": resolved_api_key, "model": "tts-1", "voice": voice}
