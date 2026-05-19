@@ -36,6 +36,34 @@ export async function runScraper(endpoint, payload) {
   return data;
 }
 
+export async function processEventCsv(payload) {
+  const { data } = await client.post("/event-intel/csv", payload, {
+    headers: telemetryHeaders(),
+  });
+  return data;
+}
+
+export async function scrapeEventWebsite(payload) {
+  const { data } = await client.post("/event-intel/scrape", payload, {
+    headers: telemetryHeaders(),
+  });
+  return data;
+}
+
+export async function reprocessEventRecords(payload) {
+  const { data } = await client.post("/event-intel/process", payload, {
+    headers: telemetryHeaders(),
+  });
+  return data;
+}
+
+export async function sendEventWebhook(payload) {
+  const { data } = await client.post("/event-intel/webhook", payload, {
+    headers: telemetryHeaders(),
+  });
+  return data;
+}
+
 export function getApiErrorMessage(error) {
   return (
     error?.response?.data?.detail ||

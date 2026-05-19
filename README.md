@@ -4,9 +4,9 @@ A self-contained full-stack dashboard for AI-powered web scraping. Built with Fa
 
 ## Features
 
-- 8 scraper modes: Smart, Multi, Web Search, Script Creator, Omni, Omni Search, Speech, Lite
+- 8 scraper modes: Smart, Multi, Web Search, Script Creator, Omni, Omni Search, Event Intelligence, Lite
 - Multi-provider LLM support: OpenAI, Groq, Google Gemini, Ollama
-- JSON / CSV export, clipboard copy, in-page audio player for speech output
+- JSON / CSV export, clipboard copy, webhook delivery for Event Intelligence output
 - Dynamic schema builder for structured extraction
 - API key management with per-session key support
 
@@ -75,7 +75,7 @@ The frontend persists the API key, selected model, and telemetry preference in b
 | Script Creator | Generate a reusable Python scraper |
 | Omni Scraper | Text + image understanding (OpenAI only) |
 | Omni Search | Search + image-aware extraction (OpenAI only) |
-| Speech | Scrape a page and produce spoken audio (OpenAI only) |
+| Event Intelligence | Upload an attendee CSV or scrape an event page → classify titles → dedupe to unique accounts → POST to your webhook |
 | Lite Scraper | Fast lightweight content extraction |
 
 ## Troubleshooting
@@ -85,7 +85,8 @@ The frontend persists the API key, selected model, and telemetry preference in b
 | `Backend not reachable` | Start `uvicorn main:app --reload --port 8000` in `backend/` |
 | `No module named scrapegraphai` | Re-run `pip install -r requirements.txt` inside the venv |
 | Playwright errors | Run `python -m playwright install chromium` |
-| Omni / Speech fail with non-OpenAI models | Switch to an OpenAI model — these modes require it |
+| Omni modes fail with non-OpenAI models | Switch to an OpenAI model — Omni Scraper / Omni Search require it |
+| Event Intel webhook says "No webhook URL configured" | Set `EVENT_INTEL_WEBHOOK_URL` in `backend/.env` or paste a URL in the UI |
 | Ollama validation fails | Confirm Ollama is running at `http://localhost:11434` and the model is pulled |
 
 ## Project Structure

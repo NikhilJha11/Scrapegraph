@@ -1,3 +1,4 @@
+import { EventIntelligence } from "../components/Scrapers/EventIntelligence";
 import { LiteScraper } from "../components/Scrapers/LiteScraper";
 import { MultiScraper } from "../components/Scrapers/MultiScraper";
 import { OmniScraper } from "../components/Scrapers/OmniScraper";
@@ -5,7 +6,6 @@ import { OmniSearch } from "../components/Scrapers/OmniSearch";
 import { ScriptCreator } from "../components/Scrapers/ScriptCreator";
 import { SearchScraper } from "../components/Scrapers/SearchScraper";
 import { SmartScraper } from "../components/Scrapers/SmartScraper";
-import { SpeechScraper } from "../components/Scrapers/SpeechScraper";
 import { SettingsPage } from "../components/Settings/SettingsPage";
 
 const PAGE_MAP = {
@@ -15,7 +15,7 @@ const PAGE_MAP = {
   script: ScriptCreator,
   omni: OmniScraper,
   "omni-search": OmniSearch,
-  speech: SpeechScraper,
+  "event-intel": EventIntelligence,
   lite: LiteScraper,
   settings: SettingsPage,
 };

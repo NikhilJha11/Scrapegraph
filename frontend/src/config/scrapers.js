@@ -6,7 +6,7 @@ import {
   Image,
   SearchCode,
   Settings,
-  Volume2,
+  Users,
   Zap,
 } from "lucide-react";
 
@@ -89,18 +89,14 @@ export const SCRAPER_CONFIG = {
       "Find restaurant menu pages and summarize the featured food photos.",
     ],
   },
-  speech: {
-    key: "speech",
-    label: "Speech",
-    route: "/speech",
-    description: "Generate a spoken audio summary after scraping a page.",
-    badge: "Audio Output",
-    icon: Volume2,
-    endpoint: "/scrape/speech",
-    examples: [
-      "Create a spoken summary of this company profile.",
-      "Read out the most important information from this documentation page.",
-    ],
+  "event-intel": {
+    key: "event-intel",
+    label: "Event Intelligence",
+    route: "/event-intel",
+    description:
+      "Upload an attendee CSV or scrape an event page, classify titles, dedupe to unique accounts, and deliver the final account list to your webhook.",
+    badge: "Attendee → Accounts",
+    icon: Users,
   },
   lite: {
     key: "lite",
@@ -132,7 +128,7 @@ export const SCRAPER_NAV = [
   SCRAPER_CONFIG.script,
   SCRAPER_CONFIG.omni,
   SCRAPER_CONFIG["omni-search"],
-  SCRAPER_CONFIG.speech,
+  SCRAPER_CONFIG["event-intel"],
   SCRAPER_CONFIG.lite,
   SCRAPER_CONFIG.settings,
 ];
